@@ -2,6 +2,21 @@ const agendaServices = {}
 const url = 'https://playground.4geeks.com/contact';
 const username = 'JoseC';
 
+// creo mi funcion para delete user solo prueba para manejar errores cuando la api haga reset
+agendaServices.deleteUsers = async () => {
+    try {
+        const resp = await fetch(url + '/agendas/' + username, {
+            method: 'delete',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        if (!resp.ok) throw new Error('error fetching agendas delete users')
+    } catch (error) {
+        console.log(error)
+    }
+}
+
 // funcion async crear nuevo usuario
 agendaServices.newUsers = async () => {
     try {
@@ -22,13 +37,16 @@ agendaServices.newUsers = async () => {
 // funcion async para obtner agendas creadas
 agendaServices.getUserAgendas = async () => {
     try {
-        const resp = await fetch(url + '/agendas/' + username)
-        if (!resp.ok) throw new Error('error fetching agendas slug')
-        const data = await resp.json();
-        return data
+        const resp = await fetch(url + '/agendas/' + username,)
+        if (resp.ok) {
+            const data = await resp.json();
+            return data
+         // manejo de error 404 si la api hace el reset y se elimina el usuario *** 
+        } else if (resp.status === 404) {
+            agendaServices.newUsers()
+        }
     } catch (error) {
         console.log(error)
-        agendaServices.newUsers()
     }
 }
 
@@ -47,16 +65,14 @@ agendaServices.newContact = async (slug, contactData) => {
                 "address": contactData.address
             })
         });
-        console.log(resp)
         if (!resp.ok) {
             throw new Error(`${resp.status} ${resp.statusText}`);
         }
         const data = await resp.json();
-        console.log(data)
         return data;
 
     } catch (error) {
-        console.log('My error ', error);
+        console.log('My error contactData ', error);
     }
 };
 // funcion async para delete 
@@ -95,6 +111,5 @@ agendaServices.updateContacts = async (slug, id, contactData) => {
         console.log(error)
     }
 }
-
 
 export default agendaServices;

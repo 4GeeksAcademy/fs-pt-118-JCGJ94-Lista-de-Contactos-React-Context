@@ -22,12 +22,12 @@ export const initialStore = () => {
 
 export default function storeReducer(store, action = {}) {
   switch (action.type) {
-    
+
     case "saveSingleContact":
-  return {
-    ...store,
-    singleContact: action.payload,
-  };
+      return {
+        ...store,
+        singleContact: action.payload,
+      };
     case "addContact":
       return {
         ...store,

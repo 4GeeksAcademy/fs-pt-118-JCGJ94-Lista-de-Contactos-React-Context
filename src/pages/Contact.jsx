@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Agenda } from "../components/Agenda.jsx";
-import { Link } from "react-router-dom";
+import { data, Link } from "react-router-dom";
 import { Modal } from "../components/Modal.jsx";
 import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
 import agendaServices from "../servicios/agendaServices";
@@ -15,11 +15,18 @@ export const Contact = () => {
     setContactToDelete(contact);
     setShowModal(true);
   };
+  
+  useEffect(() => {
+    if (!store.contacts || store.contacts.length === 0) {
+      agendaServices.getUserAgendas("JoseC").then((data) =>
+        dispatch({ type: "saveContacts", payload: { contacts: data.contacts } })
+      ); }
+  }, [])
 
   const confirmDelete = () => {
     if (contactToDelete) {
       agendaServices.deleteContacts("JoseC", contactToDelete.id);
-      const updatedContacts = store.contacts.filter(c => c.id !== contactToDelete.id);
+      const updatedContacts = store.contacts.filter(contact => contact.id !== contactToDelete.id);
       dispatch({ type: "saveContacts", payload: { contacts: updatedContacts } });
       setShowModal(false);
       setContactToDelete(null);

@@ -12,13 +12,6 @@ export const Agenda = ({ onDeleteClick }) => {
   const [editingData, setEditingData] = useState({ name: "", email: "", phone: "", address: "" });
   const [storedData, setStoredData] = useState({ name: "", email: "", phone: "", address: "" });
 
-  useEffect(() => {
-    if (!store.contacts || store.contacts.length === 0) {
-      agendaServices.getUserAgendas("JoseC").then((data) =>
-        dispatch({ type: "saveContacts", payload: { contacts: data.contacts } })
-      );
-    }
-  }, []);
 
   const handelEditContacts = async (id) => {
     if (
@@ -68,12 +61,12 @@ export const Agenda = ({ onDeleteClick }) => {
                   <input type="text" className="form-control mb-2" value={editingData.address} onChange={e => setEditingData({ ...editingData, address: e.target.value })} placeholder="Address" />
                 </>
               ) : (
-                <>
+                <div className='me-5'>
                   <h5 className="card-title">{el.name}</h5>
                   <p className="text-muted mb-1"><FontAwesomeIcon icon={faEnvelope} /> {el.email}</p>
                   <p className="text-muted mb-1"><FontAwesomeIcon icon={faPhoneFlip} /> {el.phone}</p>
                   <p className="text-muted"><FontAwesomeIcon icon={faLocationDot} /> {el.address}</p>
-                </>
+                </div>
               )}
             </div>
             <div className="card-footer d-flex justify-content-around">
@@ -82,7 +75,7 @@ export const Agenda = ({ onDeleteClick }) => {
               ) : (
                 <button className="btn btn-sm btn-warning p-2" onClick={() => handleEdit(el)}>Edit</button>
               )}
-              <button className="btn btn-sm btn-danger p-2" onClick={() => onDeleteClick && onDeleteClick(el)}>Delete</button>
+              <button className="btn btn-sm btn-danger p-2" onClick={() => onDeleteClick(el)}>Delete</button>
             </div>
           </div>
         </div>

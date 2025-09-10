@@ -8,20 +8,21 @@ import { faEnvelope, faLocationDot, faPhoneFlip } from "@fortawesome/free-solid-
 export const SingleContact = () => {
 
     const { pId } = useParams();
-
     const { store } = useGlobalReducer();
 
-    const [post, setPost] = useState()
-    const [loading, setLoading] = useState(true)
+    const [post, setPost] = useState();
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         if (!pId) return;
-      store.contacts?.map(contact => {
-        if (contact.id === parseInt(pId)) {
-          setPost(contact);
-           setLoading(false);
-        }
-      });
+        /*  console.log(typeof(pId)) */
+        store.contacts?.map(contact => {
+         // dolor de cabes pId---> devuelve string 
+            if (contact.id === parseInt(pId)) {
+                setPost(contact);
+                setLoading(false);
+            }
+        });
     }, []);
 
     return (
@@ -37,13 +38,13 @@ export const SingleContact = () => {
                             src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
                             alt="contact"
                             className="rounded-circle mb-3"
-                            width="140"
-                            height="140"
+                            width="180"
+                            height="180"
                         />
-                        <h2 className="card-title ">{post?.name}</h2>
-                        <p className="text-muted mb-1"><FontAwesomeIcon icon={faEnvelope}/><strong>Email:</strong> {post?.email}</p>
-                        <p className="text-muted mb-1"><FontAwesomeIcon icon={faPhoneFlip} /><strong>Phone:</strong> {post?.phone}</p>
-                        <p className="text-muted"><FontAwesomeIcon icon={faLocationDot} /><strong>Address:</strong> {post?.address}</p>
+                        <p className="card-title fs-1 fw-semibold">{post?.name}</p>
+                        <p className="text-muted mb-1 fs-5 fw-medium "><FontAwesomeIcon icon={faEnvelope} /><strong>Email:</strong> {post?.email}</p>
+                        <p className="text-muted mb-1 fs-5 fw-medium "><FontAwesomeIcon icon={faPhoneFlip} /><strong>Phone:</strong> {post?.phone}</p>
+                        <p className="text-muted mb-1 fs-5 fw-medium"><FontAwesomeIcon icon={faLocationDot} /><strong>Address:</strong> {post?.address}</p>
                         <Link to="/contact" className="btn btn-primary mt-3">
                             Back to contacts
                         </Link>
